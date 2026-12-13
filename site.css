@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap');
+:root{--bg:#0b0907;--ink:#efe6d2;--dim:#a99f8a;--gold:#d8c08a;--line:rgba(216,192,138,.28)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Gowun Batang","Batang",serif;word-break:keep-all}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:40px 22px 64px}
+.brand{font-family:"Song Myung",serif;color:var(--gold);font-size:clamp(40px,11vw,64px);line-height:1.15;margin:0;letter-spacing:.04em}
+.sub{color:var(--ink);font-size:18px;margin:10px 0 2px}
+.dim{color:var(--dim);font-size:14px}
+.back{display:inline-block;margin-bottom:26px;font-size:14px;text-decoration:none;color:var(--dim)}
+.back:before{content:"← "}
+h1{font-family:"Song Myung",serif;color:var(--gold);font-weight:400;font-size:34px;margin:0 0 6px}
+h2{font-family:"Song Myung",serif;color:var(--gold);font-weight:400;font-size:24px;margin:52px 0 6px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;line-height:1.8}
+/* landing menu */
+.menu{display:grid;gap:14px;margin:34px 0 0}
+.menu a{display:flex;gap:16px;align-items:center;padding:20px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(216,192,138,.05);text-decoration:none;color:var(--ink);min-height:84px;transition:background .2s,border-color .2s}
+.menu a:hover,.menu a:focus-visible{background:rgba(216,192,138,.12);border-color:rgba(216,192,138,.6)}
+.menu .no{font-family:"Song Myung",serif;color:var(--gold);font-size:30px;width:34px;flex:none;text-align:center}
+.menu b{display:block;font-size:20px;color:var(--gold);font-weight:700}
+.menu span.t{font-size:14px;color:var(--dim);line-height:1.5}
+.menu a.main{background:linear-gradient(180deg,rgba(240,217,162,.18),rgba(216,192,138,.06));border-color:rgba(240,217,162,.6)}
+/* timeline */
+.tl{position:relative;margin:10px 0 0;padding-left:22px;border-left:1px solid var(--line)}
+.ev{position:relative;margin:0 0 30px}
+.ev:before{content:"";position:absolute;left:-28px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.ev .d{color:var(--gold);font-size:14px;letter-spacing:.03em}
+.ev h3{margin:2px 0 4px;font-size:19px;line-height:1.5}
+.ev p{margin:0;color:#d9cfba;font-size:16px}
+.ev figure{margin:12px 0 0}
+.ev img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#000}
+.ev figcaption{color:var(--dim);font-size:13px;margin-top:6px;line-height:1.55}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair img{aspect-ratio:4/3;object-fit:cover}
+.q{margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(216,192,138,.06);font-size:17px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:26px 0 0}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stats b{display:block;font-family:"Song Myung",serif;color:var(--gold);font-size:30px;font-weight:400;line-height:1.2}
+.stats span{font-size:13px;color:var(--dim)}
+.video{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:15px;text-align:center;padding:20px}
+.soon{margin-top:30px;padding:28px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--dim);text-align:center}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
