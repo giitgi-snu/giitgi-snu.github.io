@@ -8,7 +8,7 @@
  */
 window.NET_CONFIG = {
   sheetUrl: '',
-  home: '../play/',
+  home: '../',
   postcards: true,
   idleHomeSec: 0
 };
