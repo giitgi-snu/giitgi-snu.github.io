@@ -475,7 +475,7 @@ function poem(x){
  later(end,()=>{
   const port=W<H*.95;
   const c1=circle({img:key(x.image_file),title:'같은 단서의 다른 시선',trev:.5,onPick:()=>{soak(pm,false);later(1500,()=>pm.classList.add('hide'));S.sel.path=null;view(S.sel.clue,S.sel.group);}});
-  const c2=circle({img:'painting',crop:cropFor(0,[.5,.3,0,.34]),title:'처음으로',trev:.4,onPick:()=>intro()});
+  const c2=circle({img:'painting',crop:cropFor(0,[.5,.3,0,.34]),title:'처음으로',trev:.4,onPick:()=>{location.href='../';}});
   const c3=circle({img:'painting',crop:cropFor(0,REG[S.sel.person]),title:'관계도 보기',trev:.4,onPick:()=>{location.href='../network/#path='+x.path_id;}});
   S.layout=()=>{const rr=Math.min(W,H)*.055;[c1,c3,c2].forEach((c,i)=>{c.r=c.tr=rr;c.y=c.ty=H-rr-(port?70:56);c.x=c.tx=port?W*(.2+i*.3):W*(.6+i*.14);});};S.layout();
   [c1,c3,c2].forEach(c=>{c.ta=1;c.el.style.opacity=1;});S.lock=false;
@@ -488,7 +488,7 @@ addEventListener('pointermove',e=>{if(P.src==='hand'&&performance.now()-P.seen<8
 addEventListener('pointerdown',e=>{moved(e.clientX,e.clientY,'mouse');if(e.pointerType!=='mouse'){P.x=P.tx;P.y=P.ty;}
  for(const c of S.circles)if(!c.dead&&c.ta>0&&Math.hypot(e.clientX-c.x,e.clientY-c.y)<c.r*1.1){c.fast=true;c.armed=true;c.clicked=true;}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!people.classList.contains('hide'))showPeople(false);else intro();}});
-$('#homeBtn').addEventListener('click',e=>{e.stopPropagation();intro();});
+$('#homeBtn').addEventListener('click',e=>{e.stopPropagation();location.href='../';});
 $('#homeBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 // 만든 사람들
 const people=$('#people');
