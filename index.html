@@ -7,6 +7,22 @@
 <meta name="description" content="1795년 봉수당의 잔치를 기록한 의궤와 그림을 AI와 함께 다시 읽는 프로젝트, 기억을 잇는 기술">
 <meta name="theme-color" content="#0b0907">
 <link rel="stylesheet" href="site.css">
+<style>
+.people{margin-top:40px;border:1px solid var(--line);border-radius:14px;background:rgba(216,192,138,.03)}
+.people summary{cursor:pointer;list-style:none;padding:18px 20px;font-family:"Song Myung",serif;color:var(--gold);font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.people summary::-webkit-details-marker{display:none}
+.people summary:after{content:"＋";font-family:inherit;color:var(--dim);font-size:18px}
+.people[open] summary:after{content:"－"}
+.people .in{padding:0 20px 22px}
+.people h3{color:var(--gold);font-size:15px;font-weight:400;letter-spacing:.06em;margin:22px 0 8px}
+.people h3:first-child{margin-top:0}
+.people dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:8px 14px;font-size:15px;line-height:1.6}
+.people dt{color:var(--ink);font-weight:700}
+.people dd{margin:0;color:#d9cfba}
+.people p{margin:0;font-size:15px;line-height:1.7;color:#d9cfba}
+.people .src{color:var(--dim);font-size:13px}
+@media(max-width:420px){.people dl{grid-template-columns:1fr;gap:2px}.people dd{margin-bottom:10px}}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -21,6 +37,42 @@
   <a href="making/"><span class="no">③</span><span><b>기억과 기술을 이어온 여정</b><span class="t">8월의 첫 회의부터 12월의 전시까지, 함께 걸어온 길</span></span></a>
   <a href="next/"><span class="no">④</span><span><b>다음 이야기</b><span class="t">기억을 잇는 기술의 다음 장면</span></span></a>
  </nav>
+
+ <details class="people" id="people">
+  <summary>만든 사람들 · 자료 출처</summary>
+  <div class="in">
+   <h3>4팀 · 기억을 잇는 기술</h3>
+   <dl>
+    <dt>김서령</dt><dd>원안 · 총괄 기획<br>원자료 조사 · 경로 데이터 구축<br>웹 체험판 · 웹 페이지 · 메이킹 필름 제작</dd>
+    <dt>김준미</dt><dd>역사시 제안 · 선택형 시화<br>정조 · 혜경궁 · 악공 · 여령 경로 구성</dd>
+    <dt>나대로</dt><dd>전시 구현 및 설치 총괄 · Any Moss<br>화면 연출 · 구현 명세</dd>
+    <dt>남효림</dt><dd>관객 흔적 축적 제안 · 엽서 디자인 초안<br>화면 시각 스타일 제안</dd>
+    <dt>유아연</dt><dd>PM · 일정 · 행정 · 전시 공간 조율</dd>
+    <dt>안명균</dt><dd>기술 협력 · 인터랙션 구현 · 워크숍 운영</dd>
+   </dl>
+   <h3>제작 협력</h3>
+   <dl>
+    <dt>스튜디오 사생</dt><dd>전시 구조물(주렴) 제작</dd>
+   </dl>
+   <h3>감수 · 자문</h3>
+   <dl>
+    <dt>김지영</dt><dd>의궤 자문 · 원전 감수 · 서울대학교 규장각한국학연구원</dd>
+    <dt>서수복</dt><dd>음원 자문 · 국립국악원 창작악단 악장</dd>
+    <dt>주선영</dt><dd>기록유산 아카이브 자문 · 전 국립극장 학예연구사</dd>
+   </dl>
+   <h3>자료</h3>
+   <p>〈봉수당진찬도〉(보물) 동국대학교박물관 소장<br><span class="src">출처 e뮤지엄(emuseum.go.kr) · 공공누리 제4유형(출처표시·상업적 이용금지·변경금지)</span><br>
+   『원행을묘정리의궤』(奎14518) · 『갱재축』(奎2836) 서울대학교 규장각한국학연구원 소장<br><span class="src">의궤 도식·반차도·원문 이미지</span><br>
+   〈봉수당진찬도〉 부분(교방고, 악사·악생) 리움미술관 소장<br>
+   『경모궁의궤』 · 『현륭원원소도감의궤』 · 『순조무자진찬의궤』 도식<br>
+   국립고궁박물관 『왕실문화도감』 재수록 도판(해금, 동기 머리장식)</p>
+   <h3>음원</h3>
+   <p>정조 · 여민락<br><span class="src">「국악연주곡_여민락 1-1」 한국저작권위원회 · 공유마당 · CC BY</span><br>혜경궁 · 천년만세<br><span class="src">「국악연주곡_천년만세 '계면가락도드리' 1-1」 한국저작권위원회 · 공유마당 · CC BY</span></p>
+   <h3>전시장 대기 음악</h3>
+   <p>수제천(壽齊天) 전장<br><span class="src">정농악회 · 『한국의 궁중음악』(신나라, 2002)</span><br>현악영산회상<br><span class="src">정음회 · <a href="https://www.youtube.com/playlist?list=PLpgRMVZA4sUkUMW58ABjbdT1G6qdF_IVg" target="_blank" rel="noopener">「정음-현악영산회상」</a></span><br><span class="src">성과공유회 전시장에서만 틀었고, 웹 페이지에는 싣지 않았습니다.</span></p>
+   <p class="src" style="margin-top:14px">자세한 원전과 자료는 <a href="source/">원전 살펴보기</a>에서 볼 수 있습니다.</p>
+  </div>
+ </details>
 
  <footer>
   2026 성과공유회 · 12월 16–18일 · 서울대학교 중앙도서관 스누커먼즈<br>
