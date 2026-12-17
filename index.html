@@ -39,7 +39,13 @@
  .intro .lbl{display:none}
  .intro .lbl+p{margin-top:0}
  .wide .people,.wide footer{max-width:none}
+ .home .qrbox{display:flex}
 }
+/* 발표용 임시 QR: 모니터 화면에서만 보임 */
+.qrbox{display:none;gap:18px;align-items:center;margin-top:6px;padding:16px;border:1px solid var(--line);border-radius:14px}
+.qrbox .qrimg{width:132px;height:132px;flex:none;border-radius:6px}
+.qrbox p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+.qrbox small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
 @media(max-width:420px){.people dl{grid-template-columns:1fr;gap:2px}.people dd{margin-bottom:10px}}
 </style>
 </head>
@@ -69,6 +75,7 @@
   <a href="source/"><span class="no">②</span><span><b>원전 살펴보기</b><span class="t">『원행을묘정리의궤』와 〈봉수당진찬도〉 원문 열람</span></span></a>
   <a href="making/"><span class="no">③</span><span><b>기억과 기술을 이어온 여정</b><span class="t">8월의 첫 회의부터 12월의 전시까지, 함께 걸어온 길</span></span></a>
   <a href="next/"><span class="no">④</span><span><b>다음 이야기</b><span class="t">기억을 잇는 기술의 다음 장면</span></span></a>
+  <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="qrimg" shape-rendering="crispEdges" role="img"><title>giitgi-snu.github.io QR</title><path fill="#f4ecd8" d="M0 0h33v33h-33z"/><path stroke="#0b0907" d="M2 2.5h7m2 0h2m1 0h1m4 0h2m3 0h7m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h2m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m3 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m4 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m1 0h3m-18 1h1m2 0h1m1 0h1m1 0h8m1 0h2m1 0h2m1 0h2m1 0h1m-25 1h1m1 0h2m2 0h1m2 0h1m2 0h1m3 0h1m3 0h3m1 0h3m-29 1h1m3 0h3m3 0h1m6 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-27 1h2m3 0h3m3 0h2m1 0h2m1 0h3m5 0h2m-28 1h3m2 0h2m1 0h3m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m2 0h1m-28 1h5m1 0h1m3 0h1m1 0h1m3 0h2m3 0h1m1 0h1m1 0h3m-29 1h2m1 0h1m2 0h1m4 0h3m1 0h1m2 0h1m1 0h2m2 0h1m3 0h1m-28 1h1m1 0h3m2 0h2m2 0h2m1 0h9m1 0h1m1 0h1m-25 1h4m1 0h2m2 0h3m1 0h1m1 0h4m1 0h1m3 0h2m-29 1h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m3 0h1m1 0h5m3 0h1m-26 1h1m1 0h2m1 0h3m1 0h1m2 0h1m2 0h1m7 0h1m1 0h1m-26 1h1m5 0h2m3 0h6m3 0h3m2 0h1m-29 1h3m2 0h3m2 0h1m1 0h2m2 0h2m1 0h7m1 0h2m-21 1h1m2 0h3m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m2 0h7m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h3m4 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m2 0h4m3 0h2m1 0h3m3 0h4m-29 1h1m5 0h1m1 0h2m2 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h2m-29 1h7m2 0h1m5 0h1m1 0h2m1 0h2m2 0h2m1 0h1"/></svg><p>휴대폰 카메라로 찍어<br>직접 살펴보세요<small>giitgi-snu.github.io</small></p></div>
  </nav></div>
 
 
@@ -81,7 +88,7 @@
     <dt>김준미</dt><dd>역사시 제안 · 선택형 시화<br>정조 · 혜경궁 · 악공 · 여령 경로 구성</dd>
     <dt>나대로</dt><dd>전시 구현 및 설치 총괄 · Any Moss<br>화면 연출 · 구현 명세</dd>
     <dt>남효림</dt><dd>관객 흔적 축적 제안 · 엽서 디자인 초안<br>화면 시각 스타일 제안</dd>
-    <dt>유아연</dt><dd>PM · 일정 · 행정 · 전시 공간 조율</dd>
+    <dt>유아연</dt><dd>PM</dd>
     <dt>안명균</dt><dd>기술 협력 · 인터랙션 구현 · 워크숍 운영</dd>
    </dl>
    <h3>제작 협력</h3>
