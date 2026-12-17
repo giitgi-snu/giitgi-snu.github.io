@@ -21,22 +21,42 @@
 .people dd{margin:0;color:#d9cfba}
 .people p{margin:0;font-size:15px;line-height:1.7;color:#d9cfba}
 .people .src{color:var(--dim);font-size:13px}
-.intro{margin:28px 0 8px}
+/* 첫 화면 배치: 폰은 제목 → 질문 → 메뉴 → 작품 소개, 모니터는 왼쪽 제목·소개 / 오른쪽 메뉴 */
+.home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hd" "qq" "menu" "intro"}
+.home .hd{grid-area:hd}.home .qq{grid-area:qq}.home .menu{grid-area:menu}.home .intro{grid-area:intro}
+.qq{margin:26px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(216,192,138,.06);font-family:"Song Myung",serif;font-size:19px;line-height:1.6;color:var(--gold)}
+.home .menu{margin-top:26px}
+.intro{margin:40px 0 0}
+.intro .lbl{margin:0 0 4px;font-size:13px;letter-spacing:.12em;color:var(--gold)}
 .intro p{margin:14px 0 0;font-size:16px;line-height:1.8;color:#d9cfba;word-break:keep-all}
-.intro .q{margin-top:0;font-family:"Song Myung",serif;font-size:19px;color:var(--gold)}
+.intro .lbl+p{margin-top:0}
 .intro .end{color:var(--ink)}
+@media(min-width:960px){
+ .wrap.wide{max-width:1180px;padding-top:64px}
+ .home{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:64px;grid-template-areas:"hd menu" "qq menu" "intro menu";grid-template-rows:auto auto 1fr;align-items:start}
+ .home .menu{margin-top:8px;position:sticky;top:32px}
+ .intro{margin-top:26px}
+ .intro .lbl{display:none}
+ .intro .lbl+p{margin-top:0}
+ .wide .people,.wide footer{max-width:none}
+}
 @media(max-width:420px){.people dl{grid-template-columns:1fr;gap:2px}.people dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap wide">
+<div class="home">
+ <header class="hd">
  <p class="dim" style="margin:0 0 8px">서울대학교 인문·예술·AI 융합콘텐츠 리더십 과정 4팀</p>
  <h1 class="brand">기억을 잇는 기술</h1>
  <p class="sub">첫 번째 이야기, 1795년 봉수당의 잔치</p>
- <p class="dim">『원행을묘정리의궤』 × 〈봉수당진찬도〉</p>
+ <p class="dim" style="margin:0">『원행을묘정리의궤』 × 〈봉수당진찬도〉</p>
+ </header>
+
+ <p class="qq">미래에는 무엇이 기록되고, 누가 해석하는가?</p>
 
  <section class="intro" aria-label="작품 소개">
-  <p class="q">미래에는 무엇이 기록되고, 누가 해석하는가?</p>
+  <p class="lbl">작품 소개</p>
   <p>〈기억을 잇는 기술〉은 1795년 정조가 어머니 혜경궁 홍씨를 위해 마련한 봉수당 진찬연의 기록, 『원행을묘정리의궤』와 〈봉수당진찬도〉를 AI와 함께 다시 읽고 해석하는 관객 참여형 인터랙티브 미디어아트입니다.</p>
   <p>관객은 정조, 혜경궁, 악공, 여령의 시선을 따라 인물과 기물, 사건과 이야기를 탐색합니다. 각자의 선택에 따라 서로 다른 역사적 기록을 만나고, 그 여정의 끝에서 의궤의 기록을 바탕으로 생성된 한 편의 역사시를 마주합니다.</p>
   <p>원전 탐색과 관계 분석, 콘텐츠 설계, 시각화와 구현에 이르기까지 창작의 전 과정에서 AI와 협업하며, 역사적 기록을 오늘의 감각과 경험으로 연결하는 새로운 방식을 실험했습니다.</p>
@@ -49,7 +69,8 @@
   <a href="source/"><span class="no">②</span><span><b>원전 살펴보기</b><span class="t">『원행을묘정리의궤』와 〈봉수당진찬도〉 원문 열람</span></span></a>
   <a href="making/"><span class="no">③</span><span><b>기억과 기술을 이어온 여정</b><span class="t">8월의 첫 회의부터 12월의 전시까지, 함께 걸어온 길</span></span></a>
   <a href="next/"><span class="no">④</span><span><b>다음 이야기</b><span class="t">기억을 잇는 기술의 다음 장면</span></span></a>
- </nav>
+ </nav></div>
+
 
  <details class="people" id="people">
   <summary>만든 사람들 · 자료 출처</summary>
