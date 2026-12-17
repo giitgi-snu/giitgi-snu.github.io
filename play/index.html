@@ -476,8 +476,9 @@ function poem(x){
   const port=W<H*.95;
   const c1=circle({img:key(x.image_file),title:'같은 단서의 다른 시선',trev:.5,onPick:()=>{soak(pm,false);later(1500,()=>pm.classList.add('hide'));S.sel.path=null;view(S.sel.clue,S.sel.group);}});
   const c2=circle({img:'painting',crop:cropFor(0,[.5,.3,0,.34]),title:'처음으로',trev:.4,onPick:()=>intro()});
-  S.layout=()=>{const rr=Math.min(W,H)*.055;[c1,c2].forEach((c,i)=>{c.r=c.tr=rr;c.y=c.ty=H-rr-(port?70:56);c.x=c.tx=port?W*(.3+i*.4):W*(.74+i*.14);});};S.layout();
-  [c1,c2].forEach(c=>{c.ta=1;c.el.style.opacity=1;});S.lock=false;
+  const c3=circle({img:'painting',crop:cropFor(0,REG[S.sel.person]),title:'관계도 보기',trev:.4,onPick:()=>{location.href='../network/#path='+x.path_id;}});
+  S.layout=()=>{const rr=Math.min(W,H)*.055;[c1,c3,c2].forEach((c,i)=>{c.r=c.tr=rr;c.y=c.ty=H-rr-(port?70:56);c.x=c.tx=port?W*(.2+i*.3):W*(.6+i*.14);});};S.layout();
+  [c1,c3,c2].forEach(c=>{c.ta=1;c.el.style.opacity=1;});S.lock=false;
  });
 }
 
