@@ -93,6 +93,10 @@ video{position:absolute;right:16px;bottom:40px;width:160px;border-radius:8px;opa
  #credit{bottom:10px}
  #hint{bottom:56px;padding:0 18px}
 }
+@media(max-width:820px) and (orientation:portrait){
+ /* 세로 화면: 마지막 선택 원(아래쪽) 뒤로 시 본문이 겹치지 않게 아래를 서서히 흐리고, 끝까지 올려 읽을 여백을 둔다 */
+ #poem{padding-bottom:260px;-webkit-mask-image:linear-gradient(#000 calc(100% - 210px),transparent calc(100% - 120px));mask-image:linear-gradient(#000 calc(100% - 210px),transparent calc(100% - 120px))}
+}
 @media(prefers-reduced-motion:reduce){.soak{transition-duration:.4s}#soundBtn{animation:none;box-shadow:0 0 14px 3px rgba(240,217,162,.6)}}
 </style>
 </head>
@@ -478,7 +482,7 @@ function poem(x){
   const c1=circle({img:key(x.image_file),title:'같은 단서의 다른 시선',trev:.5,onPick:()=>{soak(pm,false);later(1500,()=>pm.classList.add('hide'));S.sel.path=null;view(S.sel.clue,S.sel.group);}});
   const c2=circle({img:'painting',crop:cropFor(0,[.5,.3,0,.34]),title:'처음으로',trev:.4,onPick:()=>{location.href='../';}});
   const c3=circle({img:'painting',crop:cropFor(0,REG[S.sel.person]),title:'관계도 보기',trev:.4,onPick:()=>{location.href='../network/#path='+x.path_id;}});
-  S.layout=()=>{const rr=Math.min(W,H)*.055;[c1,c3,c2].forEach((c,i)=>{c.r=c.tr=rr;c.y=c.ty=H-rr-(port?70:56);c.x=c.tx=port?W*(.2+i*.3):W*(.6+i*.14);});};S.layout();
+  S.layout=()=>{const rr=Math.min(W,H)*.055;[c1,c3,c2].forEach((c,i)=>{c.r=c.tr=rr;c.y=c.ty=H-rr-(port?120:56);c.x=c.tx=port?W*(.2+i*.3):W*(.6+i*.14);c.el.style.width=port?'29vw':'';});};S.layout();
   [c1,c3,c2].forEach(c=>{c.ta=1;c.el.style.opacity=1;});S.lock=false;
  });
 }
