@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>기억을 잇는 기술 — 관계도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap">
+<style>
+/* 색 · 글꼴 · 역사시 화면 배치는 웹 체험판(giitgi-snu.github.io/play/)의 값 그대로 */
+:root{color-scheme:dark;--bg:#0a0806;--gold:#d8c08a;--gold2:#f1dfae;--ink:#e9e0cc;--dim:#a89a7e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:17px/1.7 "Gowun Batang","Batang",serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none}
+button,select{pointer-events:auto;font:inherit;font-size:14px;color:var(--gold);background:rgba(10,8,6,.55);border:1px solid rgba(216,192,138,.35);border-radius:22px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--gold);color:var(--gold2)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.soak{opacity:0;filter:blur(7px);transition:opacity 2.4s ease,filter 2.8s ease}
+.soak.on{opacity:1;filter:blur(0)}
+#poem{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4vw;align-items:center;padding:8vh 7vw 14vh}
+#poem>div:last-child{background:radial-gradient(ellipse at 40% 50%,rgba(8,6,4,.82),rgba(8,6,4,.55) 70%,rgba(8,6,4,0));box-shadow:0 0 90px 50px rgba(8,6,4,.45);padding:16px 22px;border-radius:8px}
+#poem .path{display:flex;flex-direction:column;gap:22px;position:relative;padding-left:26px}
+#poem .path:before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--gold),rgba(216,192,138,.1))}
+#poem .node{position:relative}
+#poem .node:before{content:"";position:absolute;left:-26px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px rgba(240,210,140,.55)}
+#poem .node b{display:block;font-weight:400;font-size:12px;color:var(--dim)}
+#poem .node span{font-size:16px;color:var(--ink)}
+#poem .k{color:var(--dim);font-size:13px;letter-spacing:.1em}
+#poem h2{font:400 clamp(30px,3.6vw,46px)/1.2 "Song Myung",serif;color:var(--gold);margin:6px 0 20px}
+#poem .body{font-size:clamp(16px,1.45vw,19px);line-height:1.95;white-space:pre-line}
+#poem .body i{font-style:normal;display:block;min-height:1em}
+#poem .note{margin-top:22px;font-size:12px;color:var(--dim);line-height:1.6}
+/* 이 페이지에만 있는 것 */
+#mine{position:absolute;left:0;right:0;padding:0 22px;text-align:center;opacity:0;visibility:hidden}
+#mine .k{color:var(--dim);font-size:12px;letter-spacing:.1em}
+#mine h2{font:400 22px/1.3 "Song Myung",serif;color:var(--gold);margin:8px 0 12px}
+#mine p{margin:0;font-size:12px;line-height:1.8;color:var(--ink);word-break:keep-all}
+#aboutLine{position:absolute;left:24px;bottom:48px;margin:0;font-size:14px;color:var(--ink);letter-spacing:.02em;max-width:52vw}
+#about,#card{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(6,5,4,.74);pointer-events:auto}
+#about .card,#card .card{width:min(560px,100%);max-height:88vh;overflow:auto;touch-action:pan-y;background:rgba(14,11,8,.97);border:1px solid rgba(216,192,138,.35);border-radius:10px;padding:26px 28px 20px}
+#about .head,#card .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#about .head button,#card .head button{min-height:40px;padding:6px 16px}
+#about h2,#card h2{font:400 26px/1.3 "Song Myung",serif;color:var(--gold);margin:0}
+/* 나의 엽서: 전시 인쇄용 엽서 그림 그대로 + 저장 · 공유 */
+#card .card{width:min(760px,100%)}
+#card img{display:block;width:min(100%,calc(54vh*3366/2274));height:auto;aspect-ratio:3366/2274;margin:16px auto 14px;border-radius:3px;background:#efede8;-webkit-touch-callout:default}
+#card .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#card .acts a{pointer-events:auto;font-size:14px;color:var(--gold);background:rgba(10,8,6,.55);border:1px solid rgba(216,192,138,.35);border-radius:22px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+#card .acts a:hover{border-color:var(--gold);color:var(--gold2)}
+#card .acts a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#card p{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--dim);text-align:center;word-break:keep-all}
+#card p:empty{display:none}
+#cardMsg{color:var(--gold2)!important}
+#about h3{font-size:13px;font-weight:400;color:var(--dim);letter-spacing:.1em;margin:18px 0 4px}
+#about p{margin:0;font-size:15px;line-height:1.85;word-break:keep-all}
+#about p.note{margin-top:18px;font-size:12px;line-height:1.6;color:var(--dim)}
+#tally{position:absolute;left:24px;bottom:22px;font-size:13px;color:var(--dim);letter-spacing:.04em}
+#tally b{font-weight:400;color:var(--gold)}
+#tools{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+#dev{position:absolute;left:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 32px)}
+#dev select{min-height:36px;padding:4px 12px;font-size:12px;border-radius:8px;max-width:46vw}
+#msg{position:absolute;left:0;right:0;top:45%;text-align:center;color:var(--dim);font-size:14px;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hide{display:none!important}
+@media(max-width:820px){
+ #poem{grid-template-columns:1fr;align-content:start;overflow:hidden;padding:16vh 22px 20vh;gap:24px}
+ #poem .path{gap:10px}
+ #aboutLine{left:0;right:0;bottom:98px;max-width:none;text-align:center;padding:0 20px;font-size:13px}
+ #about .card,#card .card{padding:22px 20px 16px}
+ #tools{gap:6px}
+ #tools button{padding:9px 13px}
+ #about p{font-size:14px}
+ #tally{left:0;right:0;bottom:74px;text-align:center;padding:0 16px;font-size:12px}
+ #tools{left:0;right:0;justify-content:center}
+}
+@media(max-width:820px) and (max-height:700px){
+ #mine h2{font-size:22px;margin-bottom:4px}
+ #mine p{font-size:12px;line-height:1.5}
+ #aboutLine{bottom:90px;font-size:12px}
+ #tally{bottom:68px}
+ #tools{bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){.soak{transition-duration:.4s}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="ui">
+ <div id="poem"></div>
+ <div id="mine" aria-hidden="true"></div>
+ <p id="aboutLine" class="soak"></p>
+ <div id="tally" class="soak" aria-live="polite"></div>
+ <div id="tools" class="soak"><button id="aboutBtn" type="button" aria-haspopup="dialog"></button><button id="cardBtn" type="button" aria-haspopup="dialog" class="hide"></button><button id="homeBtn" type="button">처음으로</button></div>
+ <div id="about" class="hide" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="card"><div class="head"><h2 id="aboutTitle"></h2><button id="aboutClose" type="button"></button></div><div id="aboutBody"></div></div>
+ </div>
+ <div id="card" class="hide" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div class="card"><div class="head"><h2 id="cardTitle"></h2><button id="cardClose" type="button"></button></div>
+   <img id="cardImg" alt="">
+   <div class="acts"><a id="cardSave"></a><button id="cardShare" type="button"></button></div>
+   <p id="cardHint"></p><p id="cardMsg" aria-live="polite"></p></div>
+ </div>
+ <div id="dev" class="hide"></div>
+ <div id="msg"></div>
+ <p id="sr" class="sr"></p>
+</div>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
